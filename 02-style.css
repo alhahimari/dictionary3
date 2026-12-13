@@ -1,0 +1,390 @@
+
+/* =========================
+   GENERAL SETTINGS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --dark: #172c28;
+    --green: #29483c;
+    --light-green: #456b56;
+    --gold: #c6a96b;
+    --cream: #f6f2e9;
+    --white: #fffdf8;
+    --text: #283a32;
+    --muted: #78847a;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    background: var(--dark);
+    color: white;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--gold);
+}
+
+.logo {
+    font-family: 'Amiri', serif;
+    font-size: 30px;
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.header-label {
+    font-size: 13px;
+    color: #d7d5c9;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    background:
+        linear-gradient(135deg, #172c28, #355a47);
+
+    color: white;
+    text-align: center;
+    padding: 80px 20px 90px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "❁";
+    position: absolute;
+    top: 15px;
+    right: 8%;
+    color: #c6a96b30;
+    font-size: 100px;
+}
+
+.hero::after {
+    content: "❁";
+    position: absolute;
+    bottom: 0;
+    left: 8%;
+    color: #c6a96b30;
+    font-size: 100px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.small-title {
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-family: 'Amiri', serif;
+    font-size: clamp(38px, 6vw, 60px);
+    color: #e5c98c;
+    margin: 12px 0;
+}
+
+.hero p {
+    color: #e3e8dc;
+    margin-bottom: 30px;
+}
+
+/* =========================
+   SEARCH BAR
+========================= */
+
+.search-box {
+    max-width: 600px;
+    margin: auto;
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 18px 55px 18px 20px;
+    border: 2px solid var(--gold);
+    border-radius: 14px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 16px;
+    outline: none;
+    background: var(--white);
+    color: var(--text);
+    transition: .3s;
+}
+
+.search-box input:focus {
+    box-shadow: 0 0 0 5px #c6a96b35;
+    border-color: white;
+}
+
+.search-icon {
+    position: absolute;
+    right: 20px;
+    top: 8px;
+    font-size: 28px;
+    color: var(--green);
+}
+
+/* =========================
+   MAIN SECTION
+========================= */
+
+main {
+    max-width: 1250px;
+    margin: auto;
+    padding: 55px 6%;
+}
+
+.section-title {
+    text-align: center;
+    font-family: 'Amiri', serif;
+    font-size: 38px;
+    color: var(--dark);
+    margin-bottom: 5px;
+}
+
+.section-description {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+/* =========================
+   CATEGORY BUTTONS
+========================= */
+
+.categories {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 50px;
+}
+
+.category-btn {
+    border: 1px solid var(--gold);
+    background: var(--white);
+    color: var(--dark);
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all .3s ease;
+}
+
+.category-btn:hover {
+    background: var(--green);
+    color: white;
+    transform: translateY(-3px);
+}
+
+.category-btn.active {
+    background: var(--green);
+    color: white;
+    border-color: var(--green);
+    box-shadow: 0 5px 15px #29483c25;
+}
+
+/* =========================
+   RESULTS INFORMATION
+========================= */
+
+.results-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd3c0;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+.results-info h2 {
+    font-family: 'Amiri', serif;
+    color: var(--green);
+    font-size: 27px;
+}
+
+#wordCount {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =========================
+   WORD CARDS
+========================= */
+
+.word-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(230px, 1fr));
+
+    gap: 20px;
+}
+
+.word-card {
+    background: var(--white);
+    padding: 25px 22px;
+    border-radius: 15px;
+    border: 1px solid #e9e0cf;
+    border-right: 4px solid var(--gold);
+    transition: .3s;
+    animation: appear .4s ease;
+}
+
+.word-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px #263a3018;
+    border-right-color: var(--green);
+}
+
+.word-card h3 {
+    font-family: 'Amiri', serif;
+    font-size: 32px;
+    color: var(--green);
+    margin-bottom: 10px;
+}
+
+.word-card p {
+    color: #67756b;
+    font-size: 14px;
+    line-height: 2;
+    min-height: 50px;
+}
+
+.word-category {
+    display: inline-block;
+    margin-top: 15px;
+    background: #f0eadc;
+    color: #806c43;
+    padding: 5px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+/* =========================
+   EMPTY SEARCH
+========================= */
+
+.empty {
+    text-align: center;
+    grid-column: 1 / -1;
+    padding: 60px 15px;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: var(--dark);
+    color: #d5d9ce;
+    text-align: center;
+    padding: 35px 15px;
+    margin-top: 60px;
+    border-top: 3px solid var(--gold);
+}
+
+.footer-logo {
+    font-family: 'Amiri', serif;
+    font-size: 30px;
+    color: var(--gold);
+    margin-bottom: 8px;
+}
+
+footer p {
+    font-size: 13px;
+    margin: 5px;
+}
+
+.copyright {
+    color: #9ba99d;
+    margin-top: 15px;
+}
+
+/* =========================
+   MOBILE RESPONSIVENESS
+========================= */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 15px 5%;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .hero {
+        padding: 55px 18px;
+    }
+
+    .hero h1 {
+        font-size: 37px;
+    }
+
+    main {
+        padding: 35px 5%;
+    }
+
+    .results-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .categories {
+        gap: 8px;
+    }
+
+    .category-btn {
+        padding: 9px 17px;
+        font-size: 13px;
+    }
+
+}
